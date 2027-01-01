@@ -28,7 +28,7 @@
             bg: '#070709',
             surface: '#0f1014',
             surfaceHover: '#16181f',
-            accent: '#e2b86d',
+            accent: '#e2b86d', // Elegant subtle gold/amber
             accentSoft: 'rgba(226, 184, 109, 0.14)',
           },
         },
@@ -64,14 +64,7 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Cutout / tanpa kotak background pada foto wajah di tema gelap */
-    .portrait-cutout {
-      mix-blend-mode: screen;
-      -webkit-mask-image: radial-gradient(ellipse 74% 82% at 50% 45%, #000 56%, rgba(0, 0, 0, 0.55) 78%, transparent 100%);
-      mask-image: radial-gradient(ellipse 74% 82% at 50% 45%, #000 56%, rgba(0, 0, 0, 0.55) 78%, transparent 100%);
-      filter: contrast(1.08) saturate(1.05) drop-shadow(0 20px 36px rgba(0, 0, 0, 0.7));
-    }
-
+    /* Custom Scrollbar */
     ::-webkit-scrollbar {
       width: 8px;
     }
@@ -86,6 +79,7 @@
       background: #3a3e4f;
     }
 
+    /* 1. Top Scroll Progress Bar */
     #scroll-progress {
       position: fixed;
       top: 0;
@@ -98,6 +92,7 @@
       box-shadow: 0 0 12px rgba(226, 184, 109, 0.65);
     }
 
+    /* 2. Subtle Ambient Background Glow */
     .ambient-orb {
       position: fixed;
       border-radius: 50%;
@@ -128,6 +123,7 @@
       100% { transform: translate(-2vw, 5vh) scale(0.95); }
     }
 
+    /* Subtle Film Grain Overlay */
     .grain-overlay {
       position: fixed;
       inset: 0;
@@ -138,6 +134,7 @@
       background-size: 24px 24px;
     }
 
+    /* 8. Smooth Custom Cursor Glow (Desktop only) */
     #cursor-glow {
       position: fixed;
       width: 340px;
@@ -156,6 +153,7 @@
       }
     }
 
+    /* 5. Navbar Glassmorphism */
     #navbar {
       transition: background-color 0.4s cubic-bezier(0.22, 1, 0.36, 1),
                   backdrop-filter 0.4s cubic-bezier(0.22, 1, 0.36, 1),
@@ -170,6 +168,7 @@
       border-bottom-color: rgba(255, 255, 255, 0.08);
     }
 
+    /* 3. Scroll-Reveal Animations */
     .reveal {
       opacity: 0;
       transform: translateY(34px);
@@ -189,6 +188,7 @@
     .delay-3 { transition-delay: 0.3s; }
     .delay-4 { transition-delay: 0.4s; }
 
+    /* 6. Infinite Marquee */
     .marquee-wrapper {
       overflow: hidden;
       mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
@@ -207,6 +207,7 @@
       100% { transform: translateX(-50%); }
     }
 
+    /* 7. Micro-interactions: Magnetic Button Glow & Card Hover */
     .btn-primary {
       position: relative;
       overflow: hidden;
@@ -247,12 +248,14 @@
       transform: scale(1.06);
     }
 
+    /* Filter Button Active State */
     .filter-btn.active {
       background-color: #f4f4f5;
       color: #070709;
       border-color: #f4f4f5;
     }
 
+    /* Modal Transitions */
     #project-modal {
       transition: opacity 0.35s ease, visibility 0.35s ease;
     }
@@ -271,7 +274,10 @@
 </head>
 <body class="relative selection:bg-accent selection:text-black">
 
+  <!-- Top Scroll Progress Bar -->
   <div id="scroll-progress"></div>
+
+  <!-- Ambient Background Glow Orbs -->
   <div class="ambient-orb orb-1"></div>
   <div class="ambient-orb orb-2"></div>
   <div class="grain-overlay"></div>
@@ -280,10 +286,12 @@
   <!-- ================= NAVBAR ================= -->
   <header id="navbar" class="fixed top-0 left-0 right-0 z-50 py-5">
     <div class="max-w-7xl mx-auto px-6 md:px-10 flex items-center justify-between">
+      <!-- Logo -->
       <a href="#home" class="font-display font-extrabold text-xl md:text-2xl tracking-tight text-white flex items-center gap-1 group">
         FERI<span class="text-accent transition-transform duration-300 group-hover:scale-125">.</span>
       </a>
 
+      <!-- Desktop Navigation -->
       <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-zinc-400">
         <a href="#home" class="hover:text-white transition-colors">Home</a>
         <a href="#about" class="hover:text-white transition-colors">About</a>
@@ -292,7 +300,9 @@
         <a href="#kontak" class="hover:text-white transition-colors">Kontak</a>
       </nav>
 
+      <!-- CTA Button + Mobile Toggle -->
       <div class="flex items-center gap-3">
+        <!-- Ganti/pastikan CV.pdf ada di root repository GitHub -->
         <a href="CV.pdf" target="_blank" rel="noopener noreferrer"
            class="btn-secondary hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/15 bg-white/5 text-xs md:text-sm font-medium text-white">
           <i data-lucide="download" class="w-4 h-4 text-accent"></i>
@@ -306,6 +316,7 @@
       </div>
     </div>
 
+    <!-- Mobile Dropdown Menu -->
     <div id="mobile-menu" class="hidden md:hidden mx-6 mt-4 p-5 rounded-2xl border border-white/10 bg-[#0d0e13]/95 backdrop-blur-xl">
       <div class="flex flex-col gap-4 text-sm font-medium text-zinc-300">
         <a href="#home" class="mobile-link hover:text-accent transition">Home</a>
@@ -328,10 +339,11 @@
     <section id="home" class="min-h-screen flex items-center pt-28 pb-20 px-6 md:px-10">
       <div class="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
 
+        <!-- Left Content -->
         <div class="lg:col-span-7 space-y-7">
           <div class="reveal inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full border border-white/10 bg-white/[0.04] backdrop-blur-md text-xs font-medium text-zinc-300">
             <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-            Tersedia untuk proyek freelance &amp; kolaborasi
+            Tersedia untuk proyek freelance & kolaborasi
           </div>
 
           <h1 class="reveal delay-1 font-display font-extrabold text-4xl sm:text-5xl md:text-6xl xl:text-7xl leading-[1.06] tracking-tight text-white">
@@ -358,15 +370,18 @@
           </div>
         </div>
 
+        <!-- Right Visual (Parallax Hero Image) -->
         <div class="lg:col-span-5 flex justify-center lg:justify-end">
           <div id="hero-parallax" class="reveal scale-in delay-2 relative w-full max-w-md aspect-[4/5] rounded-[2rem] p-2.5 border border-white/10 bg-gradient-to-b from-white/10 to-transparent shadow-2xl">
-            <div class="relative w-full h-full rounded-[1.5rem] overflow-hidden bg-[#070709]">
+            <div class="relative w-full h-full rounded-[1.5rem] overflow-hidden bg-[#12131a]">
+              <!-- Slot gambar asli repo: foto-hero.jpg -->
               <img
                 src="foto-hero.jpg"
                 alt="Foto Feri - Video Editor & Designer"
-                class="portrait-cutout w-full h-full object-cover object-center"
+                class="w-full h-full object-cover object-center"
                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
               />
+              <!-- Fallback elegan apabila gambar lokal belum dimuat -->
               <div class="hidden w-full h-full flex-col items-center justify-center p-8 text-center bg-[radial-gradient(circle_at_30%_20%,rgba(226,184,109,0.22),transparent_55%),radial-gradient(circle_at_80%_80%,rgba(59,130,246,0.18),transparent_50%),#101118]">
                 <div class="w-24 h-24 rounded-full border border-accent/40 bg-accent/10 flex items-center justify-center mb-5 shadow-inner">
                   <i data-lucide="sparkles" class="w-10 h-10 text-accent"></i>
@@ -375,8 +390,10 @@
                 <p class="text-xs text-zinc-400 mt-1.5">Slot gambar: <code class="text-accent">foto-hero.jpg</code></p>
               </div>
 
+              <!-- Soft Gradient Bottom Vignette -->
               <div class="absolute inset-0 bg-gradient-to-t from-[#070709]/85 via-transparent to-transparent pointer-events-none"></div>
 
+              <!-- Floating Badge inside Hero -->
               <div class="absolute bottom-5 left-5 right-5 p-4 rounded-2xl border border-white/15 bg-black/55 backdrop-blur-md flex items-center justify-between">
                 <div>
                   <p class="text-xs text-zinc-400">Pengalaman Kreatif</p>
@@ -397,12 +414,14 @@
     <section class="py-6 border-y border-white/[0.07] bg-white/[0.015]">
       <div class="marquee-wrapper">
         <div class="marquee-track items-center gap-12 text-sm md:text-base font-display font-semibold tracking-wider uppercase text-zinc-400">
+          <!-- Set 1 -->
           <span class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-accent"></span>Adobe Premiere Pro</span>
           <span class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-accent"></span>UI/UX Design</span>
           <span class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-accent"></span>Graphic Design</span>
           <span class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-accent"></span>HTML / CSS / JS</span>
           <span class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-accent"></span>AI Voice Synthesis</span>
           <span class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-accent"></span>Content Creation</span>
+          <!-- Set 2 (duplicate for seamless loop) -->
           <span class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-accent"></span>Adobe Premiere Pro</span>
           <span class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-accent"></span>UI/UX Design</span>
           <span class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-accent"></span>Graphic Design</span>
@@ -417,14 +436,17 @@
     <section id="about" class="py-24 md:py-32 px-6 md:px-10">
       <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
 
+        <!-- About Image -->
         <div class="lg:col-span-5 reveal scale-in">
-          <div class="relative rounded-[2rem] overflow-hidden border border-white/10 bg-[#070709] aspect-square">
+          <div class="relative rounded-[2rem] overflow-hidden border border-white/10 bg-surface aspect-square">
+            <!-- Slot gambar asli repo: foto-about.png -->
             <img
               src="foto-about.png"
               alt="Tentang Feri"
-              class="portrait-cutout w-full h-full object-cover"
+              class="w-full h-full object-cover"
               onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
             />
+            <!-- Fallback aesthetic -->
             <div class="hidden w-full h-full flex-col items-center justify-center p-8 text-center bg-[radial-gradient(circle_at_70%_25%,rgba(59,130,246,0.2),transparent_55%),#0f1016]">
               <i data-lucide="user-round" class="w-14 h-14 text-accent/80 mb-4"></i>
               <p class="font-display font-bold text-lg text-white">Profil Kreatif &amp; Teknis</p>
@@ -433,6 +455,7 @@
           </div>
         </div>
 
+        <!-- About Copy & Animated Stats -->
         <div class="lg:col-span-7 space-y-6">
           <p class="reveal text-xs font-semibold tracking-[0.2em] uppercase text-accent">Tentang Saya</p>
           <h2 class="reveal delay-1 font-display font-bold text-3xl md:text-4xl lg:text-5xl leading-tight text-white">
@@ -442,6 +465,7 @@
             Saya adalah lulusan <span class="text-zinc-200 font-medium">D3 Teknik Informatika</span> dengan pengalaman lebih dari <span class="text-zinc-200 font-medium">4 tahun sebagai Freelance Video Editor</span> (Adobe Premiere Pro). Saya terbiasa mengolah ide menjadi konten dokumenter, branding visual, antarmuka UI/UX, hingga aplikasi web yang responsif dan enak digunakan.
           </p>
 
+          <!-- Count-up Stats Grid -->
           <div class="reveal delay-3 grid grid-cols-3 gap-4 sm:gap-6 pt-6 border-t border-white/10">
             <div>
               <p class="font-display font-extrabold text-3xl md:text-4xl text-white">
@@ -471,6 +495,7 @@
     <section id="karya" class="py-24 px-6 md:px-10">
       <div class="max-w-7xl mx-auto">
 
+        <!-- Header & Category Filter -->
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
           <div>
             <p class="reveal text-xs font-semibold tracking-[0.2em] uppercase text-accent mb-3">Portofolio</p>
@@ -485,8 +510,10 @@
           </div>
         </div>
 
+        <!-- 3-Column Modern Grid -->
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7" id="portfolio-grid">
 
+          <!-- Karya 1: Video Editing (porto1.png) -->
           <article class="work-card reveal delay-1 group rounded-[1.75rem] border border-white/10 bg-surface overflow-hidden cursor-pointer flex flex-col"
                    data-category="video"
                    data-title="Video Editing Dokumenter & Edukasi"
@@ -520,6 +547,7 @@
             </div>
           </article>
 
+          <!-- Karya 2: Web Dev (porto2.png) -->
           <article class="work-card reveal delay-2 group rounded-[1.75rem] border border-white/10 bg-surface overflow-hidden cursor-pointer flex flex-col"
                    data-category="web"
                    data-title="Sistem Informasi Absensi & Penggajian Studio"
@@ -553,6 +581,7 @@
             </div>
           </article>
 
+          <!-- Karya 3: Desain (porto3.png) -->
           <article class="work-card reveal delay-3 group rounded-[1.75rem] border border-white/10 bg-surface overflow-hidden cursor-pointer flex flex-col"
                    data-category="desain"
                    data-title="Konten & Branding Visual"
@@ -599,6 +628,7 @@
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Service 1 -->
           <div class="reveal delay-1 p-8 rounded-[1.75rem] border border-white/10 bg-surface hover:border-accent/35 transition-all duration-300 group">
             <div class="w-12 h-12 rounded-2xl bg-accent/10 border border-accent/25 flex items-center justify-center text-accent mb-6 group-hover:scale-110 transition-transform">
               <i data-lucide="video" class="w-6 h-6"></i>
@@ -609,6 +639,7 @@
             </p>
           </div>
 
+          <!-- Service 2 -->
           <div class="reveal delay-2 p-8 rounded-[1.75rem] border border-white/10 bg-surface hover:border-accent/35 transition-all duration-300 group">
             <div class="w-12 h-12 rounded-2xl bg-accent/10 border border-accent/25 flex items-center justify-center text-accent mb-6 group-hover:scale-110 transition-transform">
               <i data-lucide="pen-tool" class="w-6 h-6"></i>
@@ -619,6 +650,7 @@
             </p>
           </div>
 
+          <!-- Service 3 -->
           <div class="reveal delay-3 p-8 rounded-[1.75rem] border border-white/10 bg-surface hover:border-accent/35 transition-all duration-300 group">
             <div class="w-12 h-12 rounded-2xl bg-accent/10 border border-accent/25 flex items-center justify-center text-accent mb-6 group-hover:scale-110 transition-transform">
               <i data-lucide="laptop-minimal" class="w-6 h-6"></i>
@@ -659,6 +691,7 @@
             </a>
           </div>
 
+          <!-- Social Links -->
           <div class="relative flex items-center justify-center gap-4 mt-10">
             <a href="https://github.com/feriabsan" target="_blank" rel="noopener noreferrer" aria-label="GitHub"
                class="w-11 h-11 rounded-full border border-white/15 bg-white/[0.03] flex items-center justify-center text-zinc-300 hover:text-accent hover:border-accent/40 transition-all">
@@ -719,6 +752,7 @@
 
   <!-- ================= JAVASCRIPT ================= -->
   <script>
+    // Inisialisasi ikon Lucide
     lucide.createIcons();
 
     const scrollProgress = document.getElementById('scroll-progress');
@@ -726,6 +760,7 @@
     const heroParallax = document.getElementById('hero-parallax');
     const cursorGlow = document.getElementById('cursor-glow');
 
+    // 1. Scroll Progress Bar, 5. Navbar Glassmorphism & 4. Hero Parallax
     window.addEventListener('scroll', () => {
       const scrollTop = window.scrollY;
       const docHeight = document.documentElement.scrollHeight - window.innerHeight;
@@ -745,6 +780,7 @@
       }
     }, { passive: true });
 
+    // 8. Smooth Custom Cursor Glow (Desktop)
     if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
       let mouseX = window.innerWidth / 2;
       let mouseY = window.innerHeight / 2;
@@ -766,6 +802,7 @@
       animateCursor();
     }
 
+    // 3. Scroll-Reveal Animations via IntersectionObserver
     const revealElements = document.querySelectorAll('.reveal');
     const revealObserver = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
@@ -778,6 +815,7 @@
 
     revealElements.forEach((el) => revealObserver.observe(el));
 
+    // Count-Up Stats Animation
     const counters = document.querySelectorAll('.counter');
     const counterObserver = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
@@ -791,6 +829,7 @@
         const updateCount = (now) => {
           const elapsed = now - startTime;
           const progress = Math.min(elapsed / duration, 1);
+          // easeOutQuart
           const eased = 1 - Math.pow(1 - progress, 4);
           const value = target * eased;
           el.textContent = value.toFixed(decimals);
@@ -807,6 +846,7 @@
 
     counters.forEach((c) => counterObserver.observe(c));
 
+    // Mobile Menu Toggle
     const mobileMenuBtn = document.getElementById('mobile-menu-btn');
     const mobileMenu = document.getElementById('mobile-menu');
     mobileMenuBtn.addEventListener('click', () => {
@@ -816,6 +856,7 @@
       link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
     });
 
+    // Portfolio Category Filter
     const filterBtns = document.querySelectorAll('.filter-btn');
     const workCards = document.querySelectorAll('.work-card');
 
@@ -839,6 +880,7 @@
       });
     });
 
+    // Project Detail Modal
     const modal = document.getElementById('project-modal');
     const closeModalBtn = document.getElementById('close-modal');
     const modalImg = document.getElementById('modal-img');

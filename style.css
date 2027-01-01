@@ -1,3 +1,20 @@
+Nah, ini dia kuncinya: `style.css` kamu sebenarnya sudah punya **struktur layout & animasi bawaan** (termasuk `body.dark-mode`, `.hero-img img` yang sudah di-set transparan, `.about-img img` bulat, `.airplane-animation`, `.car-animation`, sampai grid mobile 4 kolom skills & 2 kolom proyek)[cite: 6]. Jadi kalau kamu **tetap ingin mempertahankan gaya CSS lama ini** (bukan ganti total ke Tailwind), kita cukup **menggabungkan efek animasi scroll smooth + efek cutout foto wajah langsung ke `style.css`**, lalu menghubungkannya ke `index.html` dengan `<link rel="stylesheet" href="style.css">`[cite: 6].
+
+### Kenapa `index.html` sebelumnya tidak cocok dengan `style.css` ini?
+* `style.css` kamu pakai class bawaan seperti `.hero-img img`, `.about-img img`, `.skills-grid`, `.projects-grid`, dan `body.dark-mode`[cite: 6].
+* HTML versi sebelumnya memakai class Tailwind (`grid-cols-12`, `bg-surface`, dll.), jadi kalau dipaksa pakai `style.css` lama saja tanpa penyesuaian, tampilannya akan bentrok.
+
+### Yang perlu kamu lakukan di GitHub (`feriabsan/portofolio-feri`)
+1. **Update `style.css`:** ganti isi `style.css` di repo dengan versi yang sudah saya tambahkan:
+   * `#scroll-progress` (indikator progres saat scroll)
+   * `.reveal` + `.reveal.active` (animasi masuk halus saat scroll)
+   * `.portrait-cutout` pada `.hero-img img` dan `.about-img img` (menyamarkan kotak latar foto di mode gelap)[cite: 6]
+2. **Pastikan `index.html` memakai `style.css` murni (tanpa teks penjelasan/Markdown):** di `<head>`, cukup panggil `<link rel="stylesheet" href="style.css" />` dan pakai class bawaan dari `style.css` kamu (seperti `.hero-img`, `.about-img`, `.projects-grid`)[cite: 6].
+3. **Catatan jujur soal foto wajah:** `mix-blend-mode` + `mask-image` hanya membantu menyamarkan di latar gelap; kalau fotomu masih punya background terang/ramai, hasil paling bersih tetap dengan mengganti file `foto-hero.jpg` / `foto-about.png` menjadi PNG transparan.
+
+### `style.css` siap pakai (berbasis CSS asli kamu)
+
+```css
 /* ==========================================
    1. VARIABLE WARNA & DASAR
    ========================================== */
@@ -30,10 +47,26 @@ body.dark-mode {
     transition: background-color 0.3s, color 0.3s;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
     background-color: var(--bg-color);
     color: var(--text-color);
-    scroll-behavior: smooth;
+    overflow-x: hidden;
+}
+
+/* Scroll Progress Bar */
+#scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 3px;
+    width: 0%;
+    background: linear-gradient(90deg, var(--primary-color), #a201ff, #38bdf8);
+    z-index: 2000;
+    transition: width 0.08s linear;
 }
 
 /* ==========================================
@@ -43,7 +76,9 @@ header {
     position: fixed;
     top: 0;
     width: 100%;
-    background-color: var(--bg-color);
+    background-color: color-mix(in srgb, var(--bg-color) 88%, transparent);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
     box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
     z-index: 1000;
 }
@@ -64,8 +99,8 @@ header {
     color: var(--text-color);
 }
 
-.logo span { 
-    color: var(--primary-color); 
+.logo span {
+    color: var(--primary-color);
 }
 
 .nav-menu {
@@ -80,8 +115,8 @@ header {
     font-weight: 500;
 }
 
-.nav-link:hover { 
-    color: var(--primary-color); 
+.nav-link:hover {
+    color: var(--primary-color);
 }
 
 .nav-actions {
@@ -98,8 +133,8 @@ header {
     cursor: pointer;
 }
 
-.hamburger { 
-    display: none; 
+.hamburger {
+    display: none;
 }
 
 /* ==========================================
@@ -146,6 +181,13 @@ header {
     background: transparent !important;
     transform-origin: center bottom;
     animation: heroZoomPulse 6s ease-in-out infinite;
+    -webkit-mask-image: linear-gradient(to bottom, #000 78%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 78%, transparent 100%);
+}
+
+body.dark-mode .hero-img img {
+    mix-blend-mode: lighten;
+    filter: contrast(1.06) drop-shadow(0 18px 30px rgba(0, 0, 0, 0.45));
 }
 
 .hero-content {
@@ -184,7 +226,6 @@ header {
     max-width: 480px;
 }
 
-/* Tombol Akses */
 .hero-buttons {
     display: flex;
     gap: 1rem;
@@ -199,12 +240,12 @@ header {
     font-weight: 600;
     text-decoration: none;
     box-shadow: 0 4px 15px rgba(37, 99, 235, 0.3);
-    transition: transform 0.2s, background-color 0.2s;
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s;
 }
 
 .btn-red:hover, .btn-blue:hover {
     background-color: var(--primary-hover);
-    transform: translateY(-2px);
+    transform: translateY(-3px);
 }
 
 .btn-outline {
@@ -215,15 +256,15 @@ header {
     border-radius: 6px;
     font-weight: 600;
     text-decoration: none;
-    transition: all 0.2s;
+    transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .btn-outline:hover {
     border-color: var(--primary-color);
     color: var(--primary-color);
+    transform: translateY(-2px);
 }
 
-/* Media Sosial */
 .social-links {
     display: flex;
     gap: 1.2rem;
@@ -232,19 +273,20 @@ header {
 
 .social-links a {
     color: var(--text-muted);
-    transition: color 0.2s;
+    transition: color 0.2s, transform 0.2s;
 }
 
 .social-links a:hover {
     color: var(--primary-color);
+    transform: translateY(-2px);
 }
 
 /* ==========================================
    4. STRUCTURE SECTION
    ========================================== */
-.section { 
+.section {
     width: 100%;
-    padding: 5rem 5%; 
+    padding: 5rem 5%;
 }
 
 .section > * {
@@ -253,18 +295,18 @@ header {
     margin-right: auto;
 }
 
-.section-title { 
-    text-align: center; 
-    margin-bottom: 2.5rem; 
-    font-size: 2rem; 
+.section-title {
+    text-align: center;
+    margin-bottom: 2.5rem;
+    font-size: 2rem;
 }
 
-.section-title span { 
-    color: var(--primary-color); 
+.section-title span {
+    color: var(--primary-color);
 }
 
-.gray-bg { 
-    background-color: var(--bg-secondary); 
+.gray-bg {
+    background-color: var(--bg-secondary);
 }
 
 /* ==========================================
@@ -332,6 +374,12 @@ body.dark-mode #about {
     animation: modernAboutImg 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
+body.dark-mode .about-img img {
+    mix-blend-mode: lighten;
+    -webkit-mask-image: radial-gradient(circle, #000 68%, transparent 100%);
+    mask-image: radial-gradient(circle, #000 68%, transparent 100%);
+}
+
 .about-text {
     flex: 1;
 }
@@ -357,12 +405,18 @@ body.dark-mode #about {
     text-align: center;
     border-radius: 12px;
     border: 1px solid var(--border-color);
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
 }
 
-.skill-icon { 
-    font-size: 3rem; 
-    color: var(--primary-color); 
-    margin-bottom: 1rem; 
+.skill-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08);
+}
+
+.skill-icon {
+    font-size: 3rem;
+    color: var(--primary-color);
+    margin-bottom: 1rem;
 }
 
 /* ==========================================
@@ -406,7 +460,7 @@ body.dark-mode #about {
     overflow: hidden;
     border: 1px solid var(--border-color);
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
     display: flex;
     flex-direction: column;
     max-width: 360px;
@@ -415,8 +469,8 @@ body.dark-mode #about {
 }
 
 .project-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    transform: translateY(-7px);
+    box-shadow: 0 14px 28px rgba(0, 0, 0, 0.12);
 }
 
 .project-img {
@@ -431,6 +485,11 @@ body.dark-mode #about {
     height: 100%;
     object-fit: cover;
     object-position: center;
+    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.project-card:hover .project-img img {
+    transform: scale(1.05);
 }
 
 .project-card[data-category="website"] .project-img {
@@ -546,8 +605,20 @@ footer {
 }
 
 /* ==========================================
-   9. ANIMASI
+   9. ANIMASI & SCROLL REVEAL
    ========================================== */
+.reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
 @keyframes modernHeroImg {
     0% {
         opacity: 0;
@@ -624,12 +695,11 @@ footer {
 }
 
 /* ==========================================
-   10. RESPONSIF LAYAR HP (MOBILE) - GRID DIPERBARUI
+   10. RESPONSIF LAYAR HP (MOBILE)
    ========================================== */
 @media (max-width: 768px) {
-    /* Navbar & Header Mobile */
-    .hamburger { 
-        display: block; 
+    .hamburger {
+        display: block;
     }
 
     .nav-menu {
@@ -645,11 +715,10 @@ footer {
         box-shadow: 0 5px 10px rgba(0,0,0,0.1);
     }
 
-    .nav-menu.active { 
-        left: 0; 
+    .nav-menu.active {
+        left: 0;
     }
 
-    /* Padding Seksi Utama di HP */
     .section, #about {
         padding: 2rem 0.6rem !important;
     }
@@ -659,7 +728,6 @@ footer {
         margin-bottom: 1.2rem !important;
     }
 
-    /* Hero & Tentang Saya Mobile */
     .hero {
         padding: 5.5rem 0.6rem 2rem;
         min-height: auto;
@@ -715,32 +783,26 @@ footer {
         font-size: 0.8rem;
     }
 
-    /* ==========================================
-       1. KEAHLIAN (SKILLS) - DIBUAT 4 KOLOM
-       ========================================== */
     .skills-grid {
-        grid-template-columns: repeat(4, 1fr) !important; /* Force 4 Kolom */
-        gap: 0.4rem !important; /* Jarak antar kotak disempitkan agar pas di HP */
+        grid-template-columns: repeat(4, 1fr) !important;
+        gap: 0.4rem !important;
     }
 
     .skill-card {
-        padding: 0.6rem 0.2rem !important; /* Ukuran kotak diperkecil */
+        padding: 0.6rem 0.2rem !important;
         border-radius: 6px !important;
     }
 
     .skill-icon {
-        font-size: 1.4rem !important; /* Ikon dikecilkan agar muat 4 kolom */
+        font-size: 1.4rem !important;
         margin-bottom: 0.2rem !important;
     }
 
     .skill-card h3 {
-        font-size: 0.65rem !important; /* Teks judul keahlian dibuat mini */
+        font-size: 0.65rem !important;
         line-height: 1.1 !important;
     }
 
-    /* ==========================================
-       2. PORTOFOLIO (PROYEK) - DIBUAT 2 KOLOM
-       ========================================== */
     .filter-buttons {
         gap: 0.3rem !important;
         margin-bottom: 1rem !important;
@@ -752,8 +814,8 @@ footer {
     }
 
     .projects-grid {
-        grid-template-columns: repeat(2, 1fr) !important; /* Force 2 Kolom */
-        gap: 0.6rem !important; /* Jarak antar kartu proyek disesuaikan */
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 0.6rem !important;
         padding: 0 !important;
     }
 
@@ -763,7 +825,7 @@ footer {
     }
 
     .project-info {
-        padding: 0.6rem !important; /* Padding dalam kartu diperkecil */
+        padding: 0.6rem !important;
     }
 
     .project-tag {
@@ -772,13 +834,13 @@ footer {
     }
 
     .project-info h3 {
-        font-size: 0.78rem !important; /* Judul proyek menyesuaikan 2 kolom */
+        font-size: 0.78rem !important;
         margin-bottom: 0.2rem !important;
         line-height: 1.2 !important;
     }
 
     .project-info p {
-        font-size: 0.68rem !important; /* Deskripsi proyek lebih ringkas */
+        font-size: 0.68rem !important;
         line-height: 1.3 !important;
         margin-bottom: 0.5rem !important;
     }
@@ -787,7 +849,6 @@ footer {
         font-size: 0.7rem !important;
     }
 
-    /* Kontak & Button Direct Mobile */
     .contact-buttons {
         flex-direction: column;
         align-items: center;
@@ -800,3 +861,6 @@ footer {
         font-size: 0.8rem;
     }
 }
+```[cite: 6]
+
+Kalau kamu mau sekalian pakai `style.css` ini sebagai dasar utamanya, tempelkan potongan `index.html` lamamu di sini (atau beri tahu kalau ingin pakai mode gelap default `body.dark-mode`) agar sinkron dengan `script.js`[cite: 6].

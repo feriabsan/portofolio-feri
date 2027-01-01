@@ -1,27 +1,3 @@
-File HTML yang kamu kirim (`Portofolio Modern - Feri (feriabsan).html`) sudah saya perbarui agar foto wajahmu di **Hero** (`foto-hero.jpg`) dan **About** (`foto-about.png`) tampil dengan efek *cutout* tanpa kotak latar belakang[cite: 4]. Karena saya tetap tidak bisa mengubah file langsung ke repository GitHub kamu (`feriabsan/portofolio-feri`), kamu tinggal *copy-paste* kode di bawah ini ke `index.html` di GitHub[cite: 2, 4].
-
-### Perubahan yang sudah diterapkan
-* **Class `.portrait-cutout`:** memakai `mix-blend-mode: screen` + *radial mask* (`mask-image` dan `-webkit-mask-image`) + *drop-shadow* halus agar tepi foto menyatu ke latar gelap[cite: 4].
-* **Terpasang pada dua foto wajah:** `foto-hero.jpg` (Hero) dan `foto-about.png` (About)[cite: 4].
-* **Catatan penting:** kalau background asli fotomu terang/bermotif, efek CSS ini masih bisa menyisakan tepi samar—untuk hasil paling bersih, ganti file `foto-hero.jpg` dan `foto-about.png` di repo dengan PNG yang background-nya sudah dihapus[cite: 2, 4].
-
-### Cara memasang ke GitHub Pages
-
-1. **Buka index.html di repository:** 1 menit.
-Buka `[https://github.com/feriabsan/portofolio-feri/blob/main/index.html](https://github.com/feriabsan/portofolio-feri/blob/main/index.html)` lalu klik ikon pensil (**Edit this file**)[cite: 2].
-    *Verification:* Editor kode terbuka dan menampilkan isi `index.html` saat ini.
-
-2. **Ganti seluruh isi file:** 1 menit.
-Pilih semua isi lama (`Ctrl + A`), hapus, lalu tempelkan kode HTML lengkap di bawah ini (`Ctrl + V`)[cite: 4].
-    *Verification:* Baris `<style>` memuat `.portrait-cutout` dan tag `<img>` hero/about memakai `class="portrait-cutout ..."`[cite: 4].
-
-3. **Commit & cek hasil live:** 1-2 menit.
-Klik **Commit changes...** ke branch `main`, tunggu proses GitHub Pages selesai di tab **Actions**, lalu buka situsmu dan tekan `Ctrl + F5`[cite: 2].
-    *Verification:* Foto wajah di Hero dan About tampil tanpa batas kotak tajam di atas latar gelap.
-
-### Kode `index.html` siap pakai
-
-```html
 <!DOCTYPE html>
 <html lang="id" class="scroll-smooth">
 <head>
@@ -902,4 +878,3 @@ Klik **Commit changes...** ke branch `main`, tunggu proses GitHub Pages selesai 
   </script>
 </body>
 </html>
-```

@@ -1,250 +1,922 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" class="scroll-smooth">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Feri - Portofolio</title>
-    <link rel="stylesheet" href="style.css">
-    <!-- Font Awesome untuk Ikon -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FERI. — Video Editor, UI/UX & Web Developer</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            bg: '#070709',
+            surface: '#0f1014',
+            surfaceHover: '#16181f',
+            accent: '#e2b86d', // Elegant subtle gold/amber
+            accentSoft: 'rgba(226, 184, 109, 0.14)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg: #070709;
+      --surface: #0f1014;
+      --border: rgba(255, 255, 255, 0.08);
+      --accent: #e2b86d;
+      --text-main: #f4f4f5;
+      --text-muted: #9ca3af;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg);
+      color: var(--text-main);
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text-main);
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #070709;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #23252f;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #3a3e4f;
+    }
+
+    /* 1. Top Scroll Progress Bar */
+    #scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2px;
+      width: 0%;
+      background: linear-gradient(90deg, #e2b86d, #f7e4bc, #60a5fa);
+      z-index: 100;
+      transition: width 0.08s linear;
+      box-shadow: 0 0 12px rgba(226, 184, 109, 0.65);
+    }
+
+    /* 2. Subtle Ambient Background Glow */
+    .ambient-orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(110px);
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.22;
+      animation: floatOrb 18s ease-in-out infinite alternate;
+    }
+    .orb-1 {
+      width: 42vw;
+      height: 42vw;
+      top: -12vw;
+      left: -10vw;
+      background: radial-gradient(circle, rgba(226, 184, 109, 0.55) 0%, transparent 70%);
+    }
+    .orb-2 {
+      width: 38vw;
+      height: 38vw;
+      bottom: -10vw;
+      right: -8vw;
+      background: radial-gradient(circle, rgba(59, 130, 246, 0.45) 0%, transparent 70%);
+      animation-delay: -7s;
+    }
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(4vw, 3vh) scale(1.08); }
+      100% { transform: translate(-2vw, 5vh) scale(0.95); }
+    }
+
+    /* Subtle Film Grain Overlay */
+    .grain-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.03;
+      background-image: radial-gradient(#ffffff 0.7px, transparent 0.7px);
+      background-size: 24px 24px;
+    }
+
+    /* 8. Smooth Custom Cursor Glow (Desktop only) */
+    #cursor-glow {
+      position: fixed;
+      width: 340px;
+      height: 340px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(226, 184, 109, 0.09) 0%, transparent 65%);
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      z-index: 2;
+      transition: opacity 0.3s ease;
+      opacity: 0;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      #cursor-glow {
+        opacity: 1;
+      }
+    }
+
+    /* 5. Navbar Glassmorphism */
+    #navbar {
+      transition: background-color 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+                  backdrop-filter 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.4s ease,
+                  padding 0.4s ease;
+      border-bottom: 1px solid transparent;
+    }
+    #navbar.scrolled {
+      background-color: rgba(10, 11, 15, 0.78);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom-color: rgba(255, 255, 255, 0.08);
+    }
+
+    /* 3. Scroll-Reveal Animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(34px);
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+    .reveal.scale-in {
+      transform: translateY(24px) scale(0.95);
+    }
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+    .delay-1 { transition-delay: 0.1s; }
+    .delay-2 { transition-delay: 0.2s; }
+    .delay-3 { transition-delay: 0.3s; }
+    .delay-4 { transition-delay: 0.4s; }
+
+    /* 6. Infinite Marquee */
+    .marquee-wrapper {
+      overflow: hidden;
+      mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+      -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 32s linear infinite;
+    }
+    .marquee-track:hover {
+      animation-play-state: paused;
+    }
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* 7. Micro-interactions: Magnetic Button Glow & Card Hover */
+    .btn-primary {
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.3s ease;
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px -8px rgba(226, 184, 109, 0.45);
+    }
+    .btn-secondary {
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+                  background-color 0.3s ease,
+                  border-color 0.3s ease;
+    }
+    .btn-secondary:hover {
+      transform: translateY(-2px);
+      border-color: rgba(255, 255, 255, 0.28);
+      background-color: rgba(255, 255, 255, 0.06);
+    }
+
+    .work-card {
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.4s ease,
+                  box-shadow 0.5s ease;
+    }
+    .work-card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(226, 184, 109, 0.35);
+      box-shadow: 0 24px 50px -20px rgba(0, 0, 0, 0.85);
+    }
+    .work-card img,
+    .work-card .placeholder-visual {
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .work-card:hover img,
+    .work-card:hover .placeholder-visual {
+      transform: scale(1.06);
+    }
+
+    /* Filter Button Active State */
+    .filter-btn.active {
+      background-color: #f4f4f5;
+      color: #070709;
+      border-color: #f4f4f5;
+    }
+
+    /* Modal Transitions */
+    #project-modal {
+      transition: opacity 0.35s ease, visibility 0.35s ease;
+    }
+    #project-modal .modal-box {
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+      transform: translateY(24px) scale(0.96);
+    }
+    #project-modal.open {
+      opacity: 1;
+      visibility: visible;
+    }
+    #project-modal.open .modal-box {
+      transform: translateY(0) scale(1);
+    }
+  </style>
 </head>
-<body>
+<body class="relative selection:bg-accent selection:text-black">
 
-    <!-- Header & Navigasi -->
-    <header>
-        <nav class="navbar">
-            <a href="#" class="logo">Feri Ahmad Ba'san<span>.</span></a>
-            
-            <ul class="nav-menu">
-                <li><a href="#home" class="nav-link">Beranda</a></li>
-                <li><a href="#about" class="nav-link">Tentang Saya</a></li>
-                <li><a href="#projects" class="nav-link">Proyek</a></li>
-                <li><a href="#skills" class="nav-link">Keahlian</a></li>
-                <li><a href="#contact" class="nav-link">Kontak</a></li>
-            </ul>
+  <!-- Top Scroll Progress Bar -->
+  <div id="scroll-progress"></div>
 
-            <div class="nav-actions">
-                <!-- Tombol Dark Mode -->
-                <button id="theme-toggle" aria-label="Toggle Theme">
-                    <i class="fa-solid fa-moon"></i>
-                </button>
-                <!-- Hamburger Menu HP -->
-                <div class="hamburger" id="hamburger">
-                    <i class="fa-solid fa-bars"></i>
-                </div>
-            </div>
-        </nav>
-    </header>
+  <!-- Ambient Background Glow Orbs -->
+  <div class="ambient-orb orb-1"></div>
+  <div class="ambient-orb orb-2"></div>
+  <div class="grain-overlay"></div>
+  <div id="cursor-glow"></div>
 
-   <!-- Hero Section Style Referensi -->
-    <section id="home" class="hero">
-        <div class="hero-container">
-            
-            <!-- Foto Profil di Kiri (Tanpa Lingkaran / Potong Badan) -->
-            <div class="hero-img">
-                <img src="foto-about.png" alt="Foto Profil Saya">
-            </div>
+  <!-- ================= NAVBAR ================= -->
+  <header id="navbar" class="fixed top-0 left-0 right-0 z-50 py-5">
+    <div class="max-w-7xl mx-auto px-6 md:px-10 flex items-center justify-between">
+      <!-- Logo -->
+      <a href="#home" class="font-display font-extrabold text-xl md:text-2xl tracking-tight text-white flex items-center gap-1 group">
+        FERI<span class="text-accent transition-transform duration-300 group-hover:scale-125">.</span>
+      </a>
 
-            <!-- Teks Deskripsi di Kanan -->
-            <div class="hero-content">
-                <!-- Sub-judul Kecil (Opsional) -->
-                <span class="sub-title">SOLUSI KREATIF & DIGITAL TERPADU</span>
-                
-                <!-- Baris Pertama: Nama -->
-                <h1 class="hero-title">Halo, saya Feri</h1>
-                
-                <!-- Baris Kedua: Typing Text di Bawahnya -->
-                <h2 class="hero-subtitle">Saya seorang <span class="typing-text">Frontend Designer</span></h2>
-                
-                <!-- Deskripsi Paragraf -->
-                <p class="hero-desc">
-                    Selamat datang di portofolio pribadi saya, Saya mempunyai minat pada desain visual, penyuntingan video, UI/UX, dan strategi pemasaran konten. Saya siap membantu membangun identitas brand Anda menjadi lebih menarik dan berdampak.
-                </p>
+      <!-- Desktop Navigation -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-zinc-400">
+        <a href="#home" class="hover:text-white transition-colors">Home</a>
+        <a href="#about" class="hover:text-white transition-colors">About</a>
+        <a href="#karya" class="hover:text-white transition-colors">Karya</a>
+        <a href="#layanan" class="hover:text-white transition-colors">Layanan</a>
+        <a href="#kontak" class="hover:text-white transition-colors">Kontak</a>
+      </nav>
 
-                <!-- Tombol -->
-                <div class="hero-buttons">
-                    <a href="#contact" class="btn btn-blue">Hubungi</a>
-                    <a href="CV.pdf" download="CV_Feri_Ahmad_Basan.pdf" class="btn btn-outline">
-                        <i class="fa-solid fa-download"></i> Download CV
-                    </a>
-                </div>
+      <!-- CTA Button + Mobile Toggle -->
+      <div class="flex items-center gap-3">
+        <!-- Ganti/pastikan CV.pdf ada di root repository GitHub -->
+        <a href="CV.pdf" target="_blank" rel="noopener noreferrer"
+           class="btn-secondary hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/15 bg-white/5 text-xs md:text-sm font-medium text-white">
+          <i data-lucide="download" class="w-4 h-4 text-accent"></i>
+          Download CV
+        </a>
 
-                <!-- Ikon Sosial Media -->
-                <div class="social-links">
-                    <a href="https://www.linkedin.com/in/feri-ahmad-basan-240a473b8/" target="_blank"><i class="fa-brands fa-linkedin"></i></a>
-                    <a href="https://www.instagram.com/feriabsan/" target="_blank"><i class="fa-brands fa-instagram"></i></a>
-                </div>
-            </div>
+        <button id="mobile-menu-btn" aria-label="Buka Menu"
+                class="md:hidden p-2.5 rounded-full border border-white/15 bg-white/5 text-white hover:bg-white/10 transition">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden md:hidden mx-6 mt-4 p-5 rounded-2xl border border-white/10 bg-[#0d0e13]/95 backdrop-blur-xl">
+      <div class="flex flex-col gap-4 text-sm font-medium text-zinc-300">
+        <a href="#home" class="mobile-link hover:text-accent transition">Home</a>
+        <a href="#about" class="mobile-link hover:text-accent transition">About</a>
+        <a href="#karya" class="mobile-link hover:text-accent transition">Karya</a>
+        <a href="#layanan" class="mobile-link hover:text-accent transition">Layanan</a>
+        <a href="#kontak" class="mobile-link hover:text-accent transition">Kontak</a>
+        <a href="CV.pdf" target="_blank" rel="noopener noreferrer"
+           class="mt-2 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full bg-accent text-black font-semibold">
+          <i data-lucide="download" class="w-4 h-4"></i>
+          Download CV
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="relative z-10">
+
+    <!-- ================= HERO SECTION ================= -->
+    <section id="home" class="min-h-screen flex items-center pt-28 pb-20 px-6 md:px-10">
+      <div class="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+
+        <!-- Left Content -->
+        <div class="lg:col-span-7 space-y-7">
+          <div class="reveal inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full border border-white/10 bg-white/[0.04] backdrop-blur-md text-xs font-medium text-zinc-300">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            Tersedia untuk proyek freelance & kolaborasi
+          </div>
+
+          <h1 class="reveal delay-1 font-display font-extrabold text-4xl sm:text-5xl md:text-6xl xl:text-7xl leading-[1.06] tracking-tight text-white">
+            Crafting Visuals,<br />
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#f7e4bc] via-[#e2b86d] to-[#b88b3d]">
+              Code &amp; Stories.
+            </span>
+          </h1>
+
+          <p class="reveal delay-2 text-base md:text-lg text-zinc-400 max-w-xl leading-relaxed">
+            Halo, saya <span class="text-white font-medium">Feri</span> — lulusan D3 Teknik Informatika yang memadukan presisi teknologi dengan estetika visual sebagai <span class="text-zinc-200">Video Editor • UI/UX • Graphic Designer</span>.
+          </p>
+
+          <div class="reveal delay-3 flex flex-wrap items-center gap-4 pt-2">
+            <a href="#karya"
+               class="btn-primary inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-accent text-black font-semibold text-sm">
+              Lihat Karya
+              <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+            </a>
+            <a href="#kontak"
+               class="btn-secondary inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full border border-white/15 bg-white/[0.03] text-white font-medium text-sm">
+              Hubungi Saya
+            </a>
+          </div>
         </div>
 
-        <!-- ELEMEN ANIMASI PESAWAT (Kanan ke Kiri) -->
-        <div class="airplane-animation">
-            <i class="fa-solid fa-plane"></i>
+        <!-- Right Visual (Parallax Hero Image) -->
+        <div class="lg:col-span-5 flex justify-center lg:justify-end">
+          <div id="hero-parallax" class="reveal scale-in delay-2 relative w-full max-w-md aspect-[4/5] rounded-[2rem] p-2.5 border border-white/10 bg-gradient-to-b from-white/10 to-transparent shadow-2xl">
+            <div class="relative w-full h-full rounded-[1.5rem] overflow-hidden bg-[#12131a]">
+              <!-- Slot gambar asli repo: foto-hero.jpg -->
+              <img
+                src="foto-hero.jpg"
+                alt="Foto Feri - Video Editor & Designer"
+                class="w-full h-full object-cover object-center"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+              />
+              <!-- Fallback elegan apabila gambar lokal belum dimuat -->
+              <div class="hidden w-full h-full flex-col items-center justify-center p-8 text-center bg-[radial-gradient(circle_at_30%_20%,rgba(226,184,109,0.22),transparent_55%),radial-gradient(circle_at_80%_80%,rgba(59,130,246,0.18),transparent_50%),#101118]">
+                <div class="w-24 h-24 rounded-full border border-accent/40 bg-accent/10 flex items-center justify-center mb-5 shadow-inner">
+                  <i data-lucide="sparkles" class="w-10 h-10 text-accent"></i>
+                </div>
+                <p class="font-display font-bold text-xl text-white">Feri (feriabsan)</p>
+                <p class="text-xs text-zinc-400 mt-1.5">Slot gambar: <code class="text-accent">foto-hero.jpg</code></p>
+              </div>
+
+              <!-- Soft Gradient Bottom Vignette -->
+              <div class="absolute inset-0 bg-gradient-to-t from-[#070709]/85 via-transparent to-transparent pointer-events-none"></div>
+
+              <!-- Floating Badge inside Hero -->
+              <div class="absolute bottom-5 left-5 right-5 p-4 rounded-2xl border border-white/15 bg-black/55 backdrop-blur-md flex items-center justify-between">
+                <div>
+                  <p class="text-xs text-zinc-400">Pengalaman Kreatif</p>
+                  <p class="font-display font-bold text-sm text-white">4+ Tahun • Freelance</p>
+                </div>
+                <div class="w-10 h-10 rounded-full bg-accent/15 border border-accent/30 flex items-center justify-center text-accent">
+                  <i data-lucide="film" class="w-4 h-4"></i>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
 
-        <!-- ELEMEN ANIMASI MOBIL (Kiri ke Kanan) -->
-        <div class="car-animation">
-            <i class="fa-solid fa-car-side"></i>
-        </div>
+      </div>
     </section>
 
-    <!-- About Section -->
-    <section id="about">
-        <div class="about-shape shape-1"><i class="fa-solid fa-code"></i></div>
-        <div class="about-shape shape-2"><i class="fa-solid fa-paintbrush"></i></div>
-        <h2 class="section-title">Tentang <span>Saya</span></h2>
-        <div class="about-container">
-            <!-- Foto Tentang Saya -->
-            <div class="about-img">
-                <img src="foto-hero.jpg" alt="Foto Tentang Saya">
-            </div>
-
-            <!-- Teks Deskripsi -->
-            <div class="about-text">
-                <p>Lulusan D3 Teknik Informatika dengan 4 tahun pengalaman sebagai Freelance Video Editor. Mengombinasikan keahlian teknis IT dengan kreativitas visual untuk menghasilkan konten menarik, mulai dari narasi hingga potongan klip viral. Saat ini memperdalam strategi digital melalui magang Humas Marketing yang berfokus pada content creation dan social media editing.</p>
-            </div>
+    <!-- ================= INFINITE MARQUEE STRIP ================= -->
+    <section class="py-6 border-y border-white/[0.07] bg-white/[0.015]">
+      <div class="marquee-wrapper">
+        <div class="marquee-track items-center gap-12 text-sm md:text-base font-display font-semibold tracking-wider uppercase text-zinc-400">
+          <!-- Set 1 -->
+          <span class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-accent"></span>Adobe Premiere Pro</span>
+          <span class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-accent"></span>UI/UX Design</span>
+          <span class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-accent"></span>Graphic Design</span>
+          <span class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-accent"></span>HTML / CSS / JS</span>
+          <span class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-accent"></span>AI Voice Synthesis</span>
+          <span class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-accent"></span>Content Creation</span>
+          <!-- Set 2 (duplicate for seamless loop) -->
+          <span class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-accent"></span>Adobe Premiere Pro</span>
+          <span class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-accent"></span>UI/UX Design</span>
+          <span class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-accent"></span>Graphic Design</span>
+          <span class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-accent"></span>HTML / CSS / JS</span>
+          <span class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-accent"></span>AI Voice Synthesis</span>
+          <span class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-accent"></span>Content Creation</span>
         </div>
+      </div>
     </section>
 
-    <!-- SECTION: PROYEK TERBARU -->
-    <section id="projects" class="section gray-bg">
-        <h2 class="section-title">Proyek <span>Saya</span></h2>
+    <!-- ================= ABOUT SECTION ================= -->
+    <section id="about" class="py-24 md:py-32 px-6 md:px-10">
+      <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
 
-        <!-- Filter Tab Kategori Proyek -->
-        <div class="filter-buttons">
-            <button class="filter-btn active" data-filter="all">Semua</button>
-            <button class="filter-btn" data-filter="video">Video Editing</button>
-            <button class="filter-btn" data-filter="poster">Desain Poster</button>
-            <button class="filter-btn" data-filter="website">Website</button>
+        <!-- About Image -->
+        <div class="lg:col-span-5 reveal scale-in">
+          <div class="relative rounded-[2rem] overflow-hidden border border-white/10 bg-surface aspect-square">
+            <!-- Slot gambar asli repo: foto-about.png -->
+            <img
+              src="foto-about.png"
+              alt="Tentang Feri"
+              class="w-full h-full object-cover"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+            />
+            <!-- Fallback aesthetic -->
+            <div class="hidden w-full h-full flex-col items-center justify-center p-8 text-center bg-[radial-gradient(circle_at_70%_25%,rgba(59,130,246,0.2),transparent_55%),#0f1016]">
+              <i data-lucide="user-round" class="w-14 h-14 text-accent/80 mb-4"></i>
+              <p class="font-display font-bold text-lg text-white">Profil Kreatif &amp; Teknis</p>
+              <p class="text-xs text-zinc-400 mt-1">Slot gambar: <code class="text-accent">foto-about.png</code></p>
+            </div>
+          </div>
         </div>
 
-        <!-- Grid Kartu Portofolio -->
-        <div class="projects-grid">
-            
-            <!-- Proyek 1: Video Editing -->
-            <div class="project-card" data-category="video">
-                <div class="project-img">
-                    <img src="porto1.png" alt="Konten Video">
-                </div>
-                <div class="project-info">
-                    <span class="project-tag">Video Editing</span>
-                    <h3>Video Konten Freelance</h3>
-                    <p>Penyuntingan video durasi panjang (long-form) untuk konten edukasi di kanal YouTube Ilmuwan Top menggunakan Adobe Premiere Pro. Berhasil menembus 3,3+ juta penonton melalui penyampaian alur visual dan storytelling yang menarik.</p>
-                    <a href="https://youtu.be/hxX4ojB6PYg?si=dlME4YzN0r_H2iZJ" target="_blank" class="btn-link">Lihat Video <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
-                </div>
-            </div>
+        <!-- About Copy & Animated Stats -->
+        <div class="lg:col-span-7 space-y-6">
+          <p class="reveal text-xs font-semibold tracking-[0.2em] uppercase text-accent">Tentang Saya</p>
+          <h2 class="reveal delay-1 font-display font-bold text-3xl md:text-4xl lg:text-5xl leading-tight text-white">
+            Menyatukan logika Informatika dengan rasa seni visual.
+          </h2>
+          <p class="reveal delay-2 text-zinc-400 leading-relaxed text-base md:text-lg">
+            Saya adalah lulusan <span class="text-zinc-200 font-medium">D3 Teknik Informatika</span> dengan pengalaman lebih dari <span class="text-zinc-200 font-medium">4 tahun sebagai Freelance Video Editor</span> (Adobe Premiere Pro). Saya terbiasa mengolah ide menjadi konten dokumenter, branding visual, antarmuka UI/UX, hingga aplikasi web yang responsif dan enak digunakan.
+          </p>
 
-            <!-- Proyek 2: Personal Project -->
-            <div class="project-card" data-category="video">
-                <div class="project-img">
-                    <img src="porto2.png" alt="Konten Video">
-                </div>
-                <div class="project-info">
-                    <span class="project-tag">Personal Project</span>
-                    <h3>Social Media Content</h3>
-                    <p>Inisiatif pribadi dalam membangun konten di mana saya menggabungkan minat olahraga dengan keahlian video editing. Saya mengoptimalkan penggunaan AI Voice-over dan teknik clipping untuk menciptakan konten yang informatif dan viral di platform YouTube dan TikTok.</p>
-                    <a href="https://www.tiktok.com/@maestro90id?is_from_webapp=1&sender_device=pc" target="_blank" class="btn-link">Lihat Video <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
-                </div>
+          <!-- Count-up Stats Grid -->
+          <div class="reveal delay-3 grid grid-cols-3 gap-4 sm:gap-6 pt-6 border-t border-white/10">
+            <div>
+              <p class="font-display font-extrabold text-3xl md:text-4xl text-white">
+                <span class="counter" data-target="4" data-decimals="0">0</span><span class="text-accent">+</span>
+              </p>
+              <p class="text-xs sm:text-sm text-zinc-400 mt-1">Tahun Pengalaman</p>
             </div>
-
-            <!-- Proyek 3: Humas Marketing -->
-            <div class="project-card" data-category="video">
-                <div class="project-img">
-                    <img src="porto3.png" alt="Konten RS Panti Waluyo">
-                </div>
-                <div class="project-info">
-                    <span class="project-tag">Humas Marketing • Sosial Media</span>
-                    <h3>Konten Digital RS Panti Waluyo - Magang</h3>
-                    <p>Perancangan dan pembuatan konten media sosial untuk RS Panti Waluyo. Mengintegrasikan peran Content Creator, Video Editor, dan Graphic Designer untuk menghasilkan visual edukasi kesehatan yang menarik dan informatif.</p>
-                    <a href="https://www.instagram.com/reel/DdqJL1pv4ZB/?utm_source=ig_web_copy_link&stkn=MzRlODBiNWFlZA==" target="_blank" class="btn-link">Lihat Konten <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
-                </div>
+            <div>
+              <p class="font-display font-extrabold text-3xl md:text-4xl text-white">
+                <span class="counter" data-target="3.3" data-decimals="1">0</span>M<span class="text-accent">+</span>
+              </p>
+              <p class="text-xs sm:text-sm text-zinc-400 mt-1">Views Video</p>
             </div>
-
-            <!-- Proyek 4: Website -->
-            <div class="project-card" data-category="website">
-                <div class="project-img">
-                    <img src="https://images.unsplash.com/photo-1547658719-da2b51169166?w=500&auto=format&fit=crop" alt="Proyek Web">
-                </div>
-                <div class="project-info">
-                    <span class="project-tag">Web Development</span>
-                    <h3>Pengembangan Website Absensi & Penggajian — Studio Youtube Ilmuwan Top</h3>
-                    <p>Mengembangkan platform web manajemen internal untuk studio kanal YouTube Ilmuwan Top guna mengelola data kehadiran dan rekapitulasi penggajian tim. Website ini mengintegrasikan fitur pencatatan absensi harian, kalkulasi gaji otomatis, serta pembuatan laporan terstruktur untuk meningkatkan efisiensi operasional studio.</p>
-                    <a href="#" class="btn-link">Lihat Website <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
-                </div>
+            <div>
+              <p class="font-display font-extrabold text-3xl md:text-4xl text-white">
+                <span class="counter" data-target="50" data-decimals="0">0</span><span class="text-accent">+</span>
+              </p>
+              <p class="text-xs sm:text-sm text-zinc-400 mt-1">Proyek Selesai</p>
             </div>
-
+          </div>
         </div>
+
+      </div>
     </section>
 
-    <!-- SECTION: KEAHLIAN SAYA -->
-    <section id="skills" class="section">
-        <h2 class="section-title">Keahlian <span>Saya</span></h2>
-        
-        <div class="skills-grid">
-            <div class="skill-card">
-                <div class="skill-icon"><i class="fa-solid fa-film"></i></div>
-                <h3>Video Editing</h3>
-                <p>Adobe Premiere Pro & CapCut</p>
-            </div>
-            
-            <div class="skill-card">
-                <div class="skill-icon"><i class="fa-solid fa-palette"></i></div>
-                <h3>Desain Grafis</h3>
-                <p>Canva</p>
-            </div>
+    <!-- ================= PORTFOLIO / KARYA SECTION ================= -->
+    <section id="karya" class="py-24 px-6 md:px-10">
+      <div class="max-w-7xl mx-auto">
 
-            <div class="skill-card">
-                <div class="skill-icon"><i class="fa-solid fa-code"></i></div>
-                <h3>Web Development</h3>
-                <p>HTML5, CSS3, JavaScript</p>
-            </div>
+        <!-- Header & Category Filter -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+          <div>
+            <p class="reveal text-xs font-semibold tracking-[0.2em] uppercase text-accent mb-3">Portofolio</p>
+            <h2 class="reveal delay-1 font-display font-bold text-3xl md:text-5xl text-white">Karya Unggulan</h2>
+          </div>
 
-            <div class="skill-card">
-                <div class="skill-icon"><i class="fa-solid fa-bullhorn"></i></div>
-                <h3>Humas & Marketing</h3>
-                <p>Content Strategy & Social Media</p>
-            </div>
+          <div class="reveal delay-2 flex flex-wrap gap-2">
+            <button class="filter-btn active px-5 py-2 rounded-full border border-white/15 text-xs md:text-sm font-medium transition-all" data-filter="all">Semua</button>
+            <button class="filter-btn px-5 py-2 rounded-full border border-white/15 text-zinc-300 hover:border-white/30 text-xs md:text-sm font-medium transition-all" data-filter="video">Video Editing</button>
+            <button class="filter-btn px-5 py-2 rounded-full border border-white/15 text-zinc-300 hover:border-white/30 text-xs md:text-sm font-medium transition-all" data-filter="desain">Desain</button>
+            <button class="filter-btn px-5 py-2 rounded-full border border-white/15 text-zinc-300 hover:border-white/30 text-xs md:text-sm font-medium transition-all" data-filter="web">Web Dev</button>
+          </div>
         </div>
+
+        <!-- 3-Column Modern Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7" id="portfolio-grid">
+
+          <!-- Karya 1: Video Editing (porto1.png) -->
+          <article class="work-card reveal delay-1 group rounded-[1.75rem] border border-white/10 bg-surface overflow-hidden cursor-pointer flex flex-col"
+                   data-category="video"
+                   data-title="Video Editing Dokumenter & Edukasi"
+                   data-subtitle="Ilmuwan Top • 3.3M+ Views"
+                   data-tag="Video Editing"
+                   data-image="porto1.png"
+                   data-desc="Pengeditan video dokumenter & edukasi berdurasi dinamis menggunakan Adobe Premiere Pro. Fokus pada storytelling visual, pacing yang menahan retensi penonton, motion typography, dan integrasi AI Voice Synthesis."
+                   data-tools="Adobe Premiere Pro, AI Voice, Motion Graphics">
+            <div class="relative aspect-[16/10] overflow-hidden bg-[#141620]">
+              <img src="porto1.png" alt="Video Editing Dokumenter & Edukasi" class="w-full h-full object-cover"
+                   onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+              <div class="placeholder-visual hidden w-full h-full items-center justify-center bg-gradient-to-br from-[#2b2113] via-[#13141c] to-[#0c1a2e] p-6">
+                <div class="text-center">
+                  <i data-lucide="clapperboard" class="w-10 h-10 text-accent mx-auto mb-2"></i>
+                  <span class="text-xs text-zinc-400">porto1.png</span>
+                </div>
+              </div>
+              <span class="absolute top-4 left-4 px-3 py-1 rounded-full text-[11px] font-medium bg-black/60 backdrop-blur-md border border-white/15 text-accent">Video Editing</span>
+            </div>
+            <div class="p-6 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="font-display font-bold text-lg text-white group-hover:text-accent transition-colors">Video Editing Dokumenter &amp; Edukasi</h3>
+                <p class="text-sm text-zinc-400 mt-2 leading-relaxed">Ilmuwan Top — mencapai 3.3M+ views dengan pacing visual yang kuat dan narasi tajam.</p>
+              </div>
+              <div class="mt-5 pt-4 border-t border-white/10 flex items-center justify-between text-xs text-zinc-400">
+                <span>Premiere Pro • Storytelling</span>
+                <span class="inline-flex items-center gap-1 text-white group-hover:translate-x-1 transition-transform">
+                  Detail <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                </span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Karya 2: Web Dev (porto2.png) -->
+          <article class="work-card reveal delay-2 group rounded-[1.75rem] border border-white/10 bg-surface overflow-hidden cursor-pointer flex flex-col"
+                   data-category="web"
+                   data-title="Sistem Informasi Absensi & Penggajian Studio"
+                   data-subtitle="Tugas Akhir • Web Development"
+                   data-tag="Web Dev"
+                   data-image="porto2.png"
+                   data-desc="Aplikasi web Tugas Akhir untuk mengelola absensi karyawan studio secara terstruktur dan mengotomatisasi perhitungan penggajian. Dirancang dengan antarmuka bersih, mudah dipahami, serta alur kerja yang efisien."
+                   data-tools="HTML, CSS, JavaScript, Database, UI/UX">
+            <div class="relative aspect-[16/10] overflow-hidden bg-[#141620]">
+              <img src="porto2.png" alt="Sistem Informasi Absensi & Penggajian Studio" class="w-full h-full object-cover"
+                   onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+              <div class="placeholder-visual hidden w-full h-full items-center justify-center bg-gradient-to-br from-[#0f1f38] via-[#13141c] to-[#1a1829] p-6">
+                <div class="text-center">
+                  <i data-lucide="code-2" class="w-10 h-10 text-blue-400 mx-auto mb-2"></i>
+                  <span class="text-xs text-zinc-400">porto2.png</span>
+                </div>
+              </div>
+              <span class="absolute top-4 left-4 px-3 py-1 rounded-full text-[11px] font-medium bg-black/60 backdrop-blur-md border border-white/15 text-blue-300">Web Dev</span>
+            </div>
+            <div class="p-6 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="font-display font-bold text-lg text-white group-hover:text-accent transition-colors">Sistem Informasi Absensi &amp; Penggajian</h3>
+                <p class="text-sm text-zinc-400 mt-2 leading-relaxed">Tugas Akhir D3 Teknik Informatika untuk digitalisasi operasional dan payroll studio.</p>
+              </div>
+              <div class="mt-5 pt-4 border-t border-white/10 flex items-center justify-between text-xs text-zinc-400">
+                <span>Full-Flow Web App</span>
+                <span class="inline-flex items-center gap-1 text-white group-hover:translate-x-1 transition-transform">
+                  Detail <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                </span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Karya 3: Desain (porto3.png) -->
+          <article class="work-card reveal delay-3 group rounded-[1.75rem] border border-white/10 bg-surface overflow-hidden cursor-pointer flex flex-col"
+                   data-category="desain"
+                   data-title="Konten & Branding Visual"
+                   data-subtitle="ClipsyID & Freelance Poster"
+                   data-tag="Desain"
+                   data-image="porto3.png"
+                   data-desc="Eksplorasi identitas visual, poster promosi, dan aset konten media sosial untuk ClipsyID serta berbagai kebutuhan klien freelance. Mengutamakan tipografi kuat, komposisi lega, dan konsistensi warna."
+                   data-tools="Graphic Design, Branding, Social Media Kit">
+            <div class="relative aspect-[16/10] overflow-hidden bg-[#141620]">
+              <img src="porto3.png" alt="Konten & Branding Visual" class="w-full h-full object-cover"
+                   onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+              <div class="placeholder-visual hidden w-full h-full items-center justify-center bg-gradient-to-br from-[#23192b] via-[#14151e] to-[#261f12] p-6">
+                <div class="text-center">
+                  <i data-lucide="palette" class="w-10 h-10 text-amber-300 mx-auto mb-2"></i>
+                  <span class="text-xs text-zinc-400">porto3.png</span>
+                </div>
+              </div>
+              <span class="absolute top-4 left-4 px-3 py-1 rounded-full text-[11px] font-medium bg-black/60 backdrop-blur-md border border-white/15 text-amber-200">Desain</span>
+            </div>
+            <div class="p-6 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="font-display font-bold text-lg text-white group-hover:text-accent transition-colors">Konten &amp; Branding Visual</h3>
+                <p class="text-sm text-zinc-400 mt-2 leading-relaxed">Desain poster, feed media sosial, dan identitas visual untuk ClipsyID serta klien freelance.</p>
+              </div>
+              <div class="mt-5 pt-4 border-t border-white/10 flex items-center justify-between text-xs text-zinc-400">
+                <span>Visual Identity • Social</span>
+                <span class="inline-flex items-center gap-1 text-white group-hover:translate-x-1 transition-transform">
+                  Detail <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                </span>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
     </section>
 
-    <!-- Contact Section -->
-    <section id="contact" class="section gray-bg">
-        <h2 class="section-title">Hubungi <span>Saya</span></h2>
-        
-        <form id="contact-form" class="contact-form">
-            <div class="form-group">
-                <input type="text" id="name" placeholder="Nama Anda" required>
-            </div>
-            <div class="form-group">
-                <input type="email" id="email" placeholder="Email Anda" required>
-            </div>
-            <div class="form-group">
-                <textarea id="message" rows="5" placeholder="Pesan Anda" required></textarea>
-            </div>
-            <button type="submit" class="btn btn-blue">
-                <i class="fa-brands fa-whatsapp"></i> Kirim via WhatsApp
-            </button>
-        </form>
-
-        <!-- Pilihan Kontak Langsung (Opsional) -->
-        <div class="contact-direct">
-            <p>Atau hubungi saya secara langsung melalui:</p>
-            <div class="contact-buttons">
-                <a href="https://wa.me/6285866980352" target="_blank" class="btn-direct wa">
-                    <i class="fa-brands fa-whatsapp"></i> WhatsApp
-                </a>
-                <a href="mailto:feriahmadbasan08@gmail.com" class="btn-direct email">
-                    <i class="fa-solid fa-envelope"></i> Email
-                </a>
-            </div>
+    <!-- ================= LAYANAN / KEAHLIAN SECTION ================= -->
+    <section id="layanan" class="py-24 px-6 md:px-10 border-t border-white/[0.06]">
+      <div class="max-w-7xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-16">
+          <p class="reveal text-xs font-semibold tracking-[0.2em] uppercase text-accent mb-3">Layanan</p>
+          <h2 class="reveal delay-1 font-display font-bold text-3xl md:text-5xl text-white">Apa yang bisa saya bantu</h2>
         </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Service 1 -->
+          <div class="reveal delay-1 p-8 rounded-[1.75rem] border border-white/10 bg-surface hover:border-accent/35 transition-all duration-300 group">
+            <div class="w-12 h-12 rounded-2xl bg-accent/10 border border-accent/25 flex items-center justify-center text-accent mb-6 group-hover:scale-110 transition-transform">
+              <i data-lucide="video" class="w-6 h-6"></i>
+            </div>
+            <h3 class="font-display font-bold text-xl text-white mb-3">Video Editing</h3>
+            <p class="text-sm text-zinc-400 leading-relaxed">
+              Editing konten dokumenter, edukasi, dan short-form video dengan ritme rapi, sound design bersih, serta color grading modern.
+            </p>
+          </div>
+
+          <!-- Service 2 -->
+          <div class="reveal delay-2 p-8 rounded-[1.75rem] border border-white/10 bg-surface hover:border-accent/35 transition-all duration-300 group">
+            <div class="w-12 h-12 rounded-2xl bg-accent/10 border border-accent/25 flex items-center justify-center text-accent mb-6 group-hover:scale-110 transition-transform">
+              <i data-lucide="pen-tool" class="w-6 h-6"></i>
+            </div>
+            <h3 class="font-display font-bold text-xl text-white mb-3">Graphic &amp; UI/UX Design</h3>
+            <p class="text-sm text-zinc-400 leading-relaxed">
+              Merancang poster, aset branding media sosial, hingga antarmuka aplikasi/website yang minimalis dan berfokus pada pengalaman pengguna.
+            </p>
+          </div>
+
+          <!-- Service 3 -->
+          <div class="reveal delay-3 p-8 rounded-[1.75rem] border border-white/10 bg-surface hover:border-accent/35 transition-all duration-300 group">
+            <div class="w-12 h-12 rounded-2xl bg-accent/10 border border-accent/25 flex items-center justify-center text-accent mb-6 group-hover:scale-110 transition-transform">
+              <i data-lucide="laptop-minimal" class="w-6 h-6"></i>
+            </div>
+            <h3 class="font-display font-bold text-xl text-white mb-3">Web Development</h3>
+            <p class="text-sm text-zinc-400 leading-relaxed">
+              Pembuatan landing page portofolio dan sistem informasi berbasis web yang responsif, cepat, serta memiliki animasi interaksi yang halus.
+            </p>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <!-- Footer -->
-    <footer>
-        <p>&copy; 2026 Feri. Seluruh hak cipta dilindungi.</p>
+    <!-- ================= CONTACT / FOOTER SECTION ================= -->
+    <footer id="kontak" class="pt-24 pb-12 px-6 md:px-10">
+      <div class="max-w-5xl mx-auto">
+        <div class="reveal scale-in rounded-[2.25rem] border border-white/10 bg-gradient-to-b from-[#13151d] to-[#0b0c10] p-10 md:p-16 text-center relative overflow-hidden">
+          <div class="absolute -top-24 left-1/2 -translate-x-1/2 w-72 h-72 rounded-full bg-accent/15 blur-[90px] pointer-events-none"></div>
+
+          <p class="relative text-xs font-semibold tracking-[0.2em] uppercase text-accent mb-4">Mari Berkolaborasi</p>
+          <h2 class="relative font-display font-extrabold text-3xl md:text-5xl text-white leading-tight max-w-2xl mx-auto">
+            Punya ide proyek yang ingin diwujudkan?
+          </h2>
+          <p class="relative text-zinc-400 mt-5 max-w-xl mx-auto text-sm md:text-base">
+            Terbuka untuk proyek video editing, desain grafis/UI, maupun pembuatan website. Silakan kirim pesan kapan saja.
+          </p>
+
+          <div class="relative flex flex-wrap justify-center gap-4 mt-9">
+            <a href="mailto:halo@feriabsan.com"
+               class="btn-primary inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-accent text-black font-semibold text-sm">
+              <i data-lucide="mail" class="w-4 h-4"></i>
+              Kirim Email
+            </a>
+            <a href="CV.pdf" target="_blank" rel="noopener noreferrer"
+               class="btn-secondary inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full border border-white/15 bg-white/5 text-white font-medium text-sm">
+              <i data-lucide="file-text" class="w-4 h-4"></i>
+              Lihat CV
+            </a>
+          </div>
+
+          <!-- Social Links -->
+          <div class="relative flex items-center justify-center gap-4 mt-10">
+            <a href="https://github.com/feriabsan" target="_blank" rel="noopener noreferrer" aria-label="GitHub"
+               class="w-11 h-11 rounded-full border border-white/15 bg-white/[0.03] flex items-center justify-center text-zinc-300 hover:text-accent hover:border-accent/40 transition-all">
+              <i data-lucide="github" class="w-5 h-5"></i>
+            </a>
+            <a href="https://www.threads.net/" target="_blank" rel="noopener noreferrer" aria-label="Threads"
+               class="w-11 h-11 rounded-full border border-white/15 bg-white/[0.03] flex items-center justify-center text-zinc-300 hover:text-accent hover:border-accent/40 transition-all">
+              <i data-lucide="at-sign" class="w-5 h-5"></i>
+            </a>
+            <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" aria-label="YouTube"
+               class="w-11 h-11 rounded-full border border-white/15 bg-white/[0.03] flex items-center justify-center text-zinc-300 hover:text-accent hover:border-accent/40 transition-all">
+              <i data-lucide="youtube" class="w-5 h-5"></i>
+            </a>
+          </div>
+        </div>
+
+        <div class="mt-12 pt-6 border-t border-white/[0.07] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
+          <p>© 2027 Feri. All rights reserved.</p>
+          <p>Built with clean code &amp; smooth motion.</p>
+        </div>
+      </div>
     </footer>
 
-    <script src="script.js"></script>
+  </main>
+
+  <!-- ================= PROJECT PREVIEW MODAL ================= -->
+  <div id="project-modal" class="fixed inset-0 z-[120] invisible opacity-0 flex items-center justify-center p-4 sm:p-6 bg-black/80 backdrop-blur-md">
+    <div class="modal-box relative w-full max-w-2xl rounded-[2rem] border border-white/15 bg-[#101116] overflow-hidden shadow-2xl">
+      <button id="close-modal" aria-label="Tutup"
+              class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-black/60 border border-white/15 text-white flex items-center justify-center hover:bg-white/15 transition">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <div class="aspect-[16/9] w-full bg-[#161822] relative overflow-hidden">
+        <img id="modal-img" src="" alt="Preview Proyek" class="w-full h-full object-cover"
+             onerror="this.style.display='none'; document.getElementById('modal-img-fallback').style.display='flex';" />
+        <div id="modal-img-fallback" class="hidden w-full h-full items-center justify-center bg-gradient-to-br from-[#231f16] via-[#12131b] to-[#101d30]">
+          <i data-lucide="image" class="w-12 h-12 text-accent/60"></i>
+        </div>
+      </div>
+
+      <div class="p-6 sm:p-8 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span id="modal-tag" class="px-3 py-1 rounded-full text-xs font-medium bg-accent/15 border border-accent/30 text-accent"></span>
+          <span id="modal-subtitle" class="text-xs text-zinc-400"></span>
+        </div>
+        <h3 id="modal-title" class="font-display font-bold text-2xl text-white"></h3>
+        <p id="modal-desc" class="text-sm md:text-base text-zinc-300 leading-relaxed"></p>
+        <div class="pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
+          <p class="text-xs text-zinc-400">Tools: <span id="modal-tools" class="text-zinc-200 font-medium"></span></p>
+          <a href="#kontak" id="modal-cta" class="text-xs font-semibold text-accent hover:underline inline-flex items-center gap-1">
+            Diskusikan proyek serupa <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= JAVASCRIPT ================= -->
+  <script>
+    // Inisialisasi ikon Lucide
+    lucide.createIcons();
+
+    const scrollProgress = document.getElementById('scroll-progress');
+    const navbar = document.getElementById('navbar');
+    const heroParallax = document.getElementById('hero-parallax');
+    const cursorGlow = document.getElementById('cursor-glow');
+
+    // 1. Scroll Progress Bar, 5. Navbar Glassmorphism & 4. Hero Parallax
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      scrollProgress.style.width = `${progress}%`;
+
+      if (scrollTop > 40) {
+        navbar.classList.add('scrolled', 'py-3.5');
+        navbar.classList.remove('py-5');
+      } else {
+        navbar.classList.remove('scrolled', 'py-3.5');
+        navbar.classList.add('py-5');
+      }
+
+      if (heroParallax && window.innerWidth >= 1024 && scrollTop < 900) {
+        heroParallax.style.transform = `translateY(${scrollTop * 0.08}px)`;
+      }
+    }, { passive: true });
+
+    // 8. Smooth Custom Cursor Glow (Desktop)
+    if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      let mouseX = window.innerWidth / 2;
+      let mouseY = window.innerHeight / 2;
+      let currentX = mouseX;
+      let currentY = mouseY;
+
+      document.addEventListener('mousemove', (e) => {
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+      });
+
+      const animateCursor = () => {
+        currentX += (mouseX - currentX) * 0.1;
+        currentY += (mouseY - currentY) * 0.1;
+        cursorGlow.style.left = `${currentX}px`;
+        cursorGlow.style.top = `${currentY}px`;
+        requestAnimationFrame(animateCursor);
+      };
+      animateCursor();
+    }
+
+    // 3. Scroll-Reveal Animations via IntersectionObserver
+    const revealElements = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+    revealElements.forEach((el) => revealObserver.observe(el));
+
+    // Count-Up Stats Animation
+    const counters = document.querySelectorAll('.counter');
+    const counterObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const el = entry.target;
+        const target = parseFloat(el.dataset.target);
+        const decimals = parseInt(el.dataset.decimals || '0', 10);
+        const duration = 1400;
+        const startTime = performance.now();
+
+        const updateCount = (now) => {
+          const elapsed = now - startTime;
+          const progress = Math.min(elapsed / duration, 1);
+          // easeOutQuart
+          const eased = 1 - Math.pow(1 - progress, 4);
+          const value = target * eased;
+          el.textContent = value.toFixed(decimals);
+          if (progress < 1) {
+            requestAnimationFrame(updateCount);
+          } else {
+            el.textContent = target.toFixed(decimals);
+          }
+        };
+        requestAnimationFrame(updateCount);
+        counterObserver.unobserve(el);
+      });
+    }, { threshold: 0.5 });
+
+    counters.forEach((c) => counterObserver.observe(c));
+
+    // Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    document.querySelectorAll('.mobile-link').forEach((link) => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // Portfolio Category Filter
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const workCards = document.querySelectorAll('.work-card');
+
+    filterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+
+        workCards.forEach((card) => {
+          if (filter === 'all' || card.dataset.category === filter) {
+            card.style.display = 'flex';
+            requestAnimationFrame(() => {
+              card.style.opacity = '1';
+              card.style.transform = 'translateY(0)';
+            });
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+    });
+
+    // Project Detail Modal
+    const modal = document.getElementById('project-modal');
+    const closeModalBtn = document.getElementById('close-modal');
+    const modalImg = document.getElementById('modal-img');
+    const modalImgFallback = document.getElementById('modal-img-fallback');
+
+    const openModal = (card) => {
+      modalImg.style.display = 'block';
+      modalImgFallback.style.display = 'none';
+      modalImg.src = card.dataset.image;
+      document.getElementById('modal-tag').textContent = card.dataset.tag;
+      document.getElementById('modal-subtitle').textContent = card.dataset.subtitle;
+      document.getElementById('modal-title').textContent = card.dataset.title;
+      document.getElementById('modal-desc').textContent = card.dataset.desc;
+      document.getElementById('modal-tools').textContent = card.dataset.tools;
+
+      modal.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    };
+
+    const closeModal = () => {
+      modal.classList.remove('open');
+      document.body.style.overflow = '';
+    };
+
+    workCards.forEach((card) => {
+      card.addEventListener('click', () => openModal(card));
+    });
+
+    closeModalBtn.addEventListener('click', closeModal);
+    document.getElementById('modal-cta').addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && modal.classList.contains('open')) closeModal();
+    });
+  </script>
 </body>
 </html>
